@@ -276,9 +276,7 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     document.documentElement.lang = lang;
-
     document.documentElement.classList.toggle("font-khmer", lang === "kh");
-
     try {
       localStorage.setItem("zando-language", lang);
     } catch {
@@ -297,11 +295,9 @@ export function LanguageProvider({ children }) {
 
 export function useLanguage() {
   const context = useContext(LanguageContext);
-
   if (!context) {
     throw new Error("useLanguage must be inside LanguageProvider");
   }
-
   return context;
 }
 
@@ -310,21 +306,9 @@ export function useLanguage() {
 // ==========================================
 
 const languages = [
-  {
-    code: "kh",
-    name: "ខ្មែរ",
-    flag: "https://flagcdn.com/w80/kh.png",
-  },
-  {
-    code: "en",
-    name: "English",
-    flag: "https://flagcdn.com/w80/gb.png",
-  },
-  {
-    code: "zh",
-    name: "中文",
-    flag: "https://flagcdn.com/w80/cn.png",
-  },
+  { code: "kh", name: "ខ្មែរ", flag: "https://flagcdn.com/w80/kh.png" },
+  { code: "en", name: "English", flag: "https://flagcdn.com/w80/gb.png" },
+  { code: "zh", name: "中文", flag: "https://flagcdn.com/w80/cn.png" },
 ];
 
 // ==========================================
@@ -358,7 +342,6 @@ const dropdownContent = {
     },
     { heading: "featured", links: ["trending", "viewAll"] },
   ],
-
   newArrivals: [
     {
       heading: "latest",
@@ -367,25 +350,21 @@ const dropdownContent = {
     { heading: "featured", links: ["tops", "dresses", "bags"] },
     { heading: "trending", links: ["sneakers", "jewelry", "watches"] },
   ],
-
   clothing: [
     { heading: "women", links: ["tops", "bottoms", "dresses", "outerwear"] },
     { heading: "men", links: ["tops", "bottoms", "outerwear"] },
     { heading: "kids", links: ["tops", "bottoms", "dresses"] },
   ],
-
   accessories: [
     { heading: "featured", links: ["bags", "jewelry", "watches"] },
     { heading: "women", links: ["bags", "jewelry"] },
     { heading: "men", links: ["watches", "bags"] },
   ],
-
   shoes: [
     { heading: "women", links: ["sneakers", "sandals", "formalShoes"] },
     { heading: "men", links: ["sneakers", "sandals", "formalShoes"] },
     { heading: "featured", links: ["popular", "latest"] },
   ],
-
   sizeGuide: [
     {
       heading: "women",
@@ -397,7 +376,6 @@ const dropdownContent = {
     },
     { heading: "kids", links: ["sizeS", "sizeM", "sizeL"] },
   ],
-
   sale: [
     { heading: "collections", links: ["saleWomen", "saleMen", "saleBeauty"] },
     { heading: "featured", links: ["popular", "trending", "viewAll"] },
@@ -410,18 +388,9 @@ const dropdownContent = {
 
 function MenuIcon({ close = false }) {
   return (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       {close ? (
-        <path
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          d="M6 18 18 6M6 6l12 12"
-        />
+        <path strokeWidth="1.8" strokeLinecap="round" d="M6 18 18 6M6 6l12 12" />
       ) : (
         <path
           strokeWidth="1.8"
@@ -435,12 +404,7 @@ function MenuIcon({ close = false }) {
 
 function SearchIcon() {
   return (
-    <svg
-      className="w-5 h-5 shrink-0"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <circle cx="10.8" cy="10.8" r="6.8" strokeWidth="1.5" />
       <path d="m16 16 5 5" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
@@ -449,12 +413,7 @@ function SearchIcon() {
 
 function UserIcon() {
   return (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -467,12 +426,7 @@ function UserIcon() {
 
 function BellIcon() {
   return (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -485,12 +439,7 @@ function BellIcon() {
 
 function BagIcon() {
   return (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path
         strokeWidth="1.5"
         strokeLinecap="round"
@@ -503,12 +452,7 @@ function BagIcon() {
 
 function CloseIcon() {
   return (
-    <svg
-      className="w-6 h-6"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
+    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeWidth="1.8" strokeLinecap="round" d="M6 18 18 6M6 6l12 12" />
     </svg>
   );
@@ -542,49 +486,36 @@ function Navbar({
   const currentLanguage =
     languages.find((item) => item.code === lang) || languages[0];
 
-  // =====================================
   // CART CALCULATIONS
-  // =====================================
-
   const cartCount = cartItems.reduce(
     (total, item) => total + (Number(item.quantity) || 1),
-    0,
+    0
   );
 
-  const getPrice = (price) => {
-    return Number(String(price ?? 0).replace(/[^0-9.]/g, "")) || 0;
-  };
+  const getPrice = (price) =>
+    Number(String(price ?? 0).replace(/[^0-9.]/g, "")) || 0;
 
   const cartSubtotal = cartItems.reduce(
-    (total, item) =>
-      total + getPrice(item.price) * (Number(item.quantity) || 1),
-    0,
+    (total, item) => total + getPrice(item.price) * (Number(item.quantity) || 1),
+    0
   );
 
   const getLocalizedValue = (value) => {
     if (typeof value === "string") return value;
-
     if (value && typeof value === "object") {
       return value[lang] || value.en || value.kh || "";
     }
-
     return "";
   };
 
-  const getCartImage = (item) => {
-    return (
-      item.selectedColor?.image ||
-      item.selectedColor?.img ||
-      item.images?.[0] ||
-      item.image ||
-      ""
-    );
-  };
+  const getCartImage = (item) =>
+    item.selectedColor?.image ||
+    item.selectedColor?.img ||
+    item.images?.[0] ||
+    item.image ||
+    "";
 
-  // =====================================
   // CLOSE MENUS WITH ESCAPE
-  // =====================================
-
   useEffect(() => {
     const handleEscape = (event) => {
       if (event.key === "Escape") {
@@ -596,59 +527,39 @@ function Navbar({
         setActiveDropdown(null);
       }
     };
-
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
   }, []);
 
-  // =====================================
   // LOCK BODY SCROLL
-  // =====================================
-
   useEffect(() => {
-    document.body.style.overflow = isLoginOpen || isCartOpen ? "hidden" : "";
-
+    const shouldLock = isLoginOpen || isCartOpen || isMenuOpen;
+    document.body.style.overflow = shouldLock ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isLoginOpen, isCartOpen]);
+  }, [isLoginOpen, isCartOpen, isMenuOpen]);
 
-  // =====================================
-  // HIDE SUB NAV ON SCROLL DOWN
-  // =====================================
-
+  // HIDE SUB NAV ON SCROLL
   useEffect(() => {
     let previousScrollY = window.scrollY;
-
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-
       if (currentScrollY <= 10 || currentScrollY < previousScrollY) {
         setIsSubNavVisible(true);
       } else if (currentScrollY > previousScrollY && currentScrollY > 80) {
         setIsSubNavVisible(false);
       }
-
       previousScrollY = currentScrollY;
     };
-
     window.addEventListener("scroll", handleScroll, { passive: true });
-
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
-
-  // =====================================
-  // LANGUAGE
-  // =====================================
 
   const changeLanguage = (code) => {
     setLang(code);
     setIsLangOpen(false);
   };
-
-  // =====================================
-  // CATEGORY
-  // =====================================
 
   const handleCategoryClick = (item) => {
     setActiveCategory(item.key);
@@ -658,13 +569,8 @@ function Navbar({
     onCategoryChange?.(item.key);
   };
 
-  // =====================================
-  // DROPDOWN
-  // =====================================
-
   const handleDropdownClick = (key) => {
     setActiveDropdown((current) => (current === key ? null : key));
-
     setIsLangOpen(false);
     setIsNotificationOpen(false);
   };
@@ -676,46 +582,26 @@ function Navbar({
     onCategoryChange?.(key);
   };
 
-  // =====================================
-  // SEARCH
-  // =====================================
-
   const handleSearch = (event) => {
     event.preventDefault();
-
     const query = searchQuery.trim();
-
     if (!query) return;
-
     setSelectedItem("searchResults");
     setActiveDropdown(null);
     setIsMenuOpen(false);
-
     onSearch?.(query);
-
     window.dispatchEvent(
-      new CustomEvent("local-store-search", {
-        detail: { query },
-      }),
+      new CustomEvent("local-store-search", { detail: { query } })
     );
   };
-
-  // =====================================
-  // HOME
-  // =====================================
 
   const goHome = () => {
     setActiveCategory("beauty");
     setSelectedItem(null);
     setActiveDropdown(null);
     setIsMenuOpen(false);
-
     onCategoryChange?.("home");
-
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
@@ -725,20 +611,28 @@ function Navbar({
           from { opacity: 0; transform: translateY(25px) scale(.96); }
           to { opacity: 1; transform: translateY(0) scale(1); }
         }
-
         @keyframes smoothDropdown {
           from { opacity: 0; transform: translateY(-8px); }
           to { opacity: 1; transform: translateY(0); }
         }
-
         @keyframes fadeIn {
           from { opacity: 0; }
           to { opacity: 1; }
+        }
+        @keyframes cartSlideIn {
+          from { transform: translateX(100%); }
+          to { transform: translateX(0); }
+        }
+        @keyframes menuSlideDown {
+          from { opacity: 0; transform: translateY(-6px); }
+          to { opacity: 1; transform: translateY(0); }
         }
 
         .login-overlay { animation: fadeIn .25s ease forwards; }
         .login-modal { animation: smoothModal .35s ease forwards; }
         .smooth-dropdown { animation: smoothDropdown .2s ease forwards; }
+        .cart-drawer-anim { animation: cartSlideIn .3s ease forwards; }
+        .menu-slide { animation: menuSlideDown .25s ease forwards; }
 
         .category-link {
           position: relative;
@@ -747,28 +641,19 @@ function Navbar({
           white-space: nowrap;
           transition: color .2s ease;
         }
-
         .category-link::after {
           content: "";
           position: absolute;
-          left: 0;
-          right: 0;
-          bottom: -9px;
+          left: 0; right: 0; bottom: -9px;
           height: 2px;
           background: #ec4899;
           transform: scaleX(0);
           transition: transform .25s ease;
         }
-
         .category-link:hover,
         .category-link.active,
-        .category-link.beauty-fixed {
-          color: #ec4899;
-        }
-
-        .category-link.active::after {
-          transform: scaleX(1);
-        }
+        .category-link.beauty-fixed { color: #ec4899; }
+        .category-link.active::after { transform: scaleX(1); }
 
         .header-icon {
           width: 36px;
@@ -777,12 +662,14 @@ function Navbar({
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
-          transition: color .2s ease, transform .2s ease;
+          transition: color .2s ease, transform .2s ease, background-color .2s ease;
         }
-
         .header-icon:hover {
           color: #ec4899;
           transform: scale(1.08);
+        }
+        .header-icon:active {
+          transform: scale(0.94);
         }
 
         .mega-menu-link {
@@ -794,7 +681,6 @@ function Navbar({
           transition: color .2s ease;
           text-align: left;
         }
-
         .mega-menu-link:hover { color: #ec4899; }
 
         .mega-menu-heading {
@@ -814,7 +700,6 @@ function Navbar({
           transition: max-height .35s ease, padding .35s ease,
             opacity .25s ease, transform .35s ease;
         }
-
         .desktop-subnav.subnav-hidden {
           max-height: 0;
           padding-top: 0;
@@ -825,18 +710,31 @@ function Navbar({
           border-top-color: transparent;
         }
 
-        .cart-scrollbar::-webkit-scrollbar {
-          width: 4px;
-        }
-
+        .cart-scrollbar::-webkit-scrollbar { width: 4px; }
         .cart-scrollbar::-webkit-scrollbar-thumb {
           background: #d1d5db;
           border-radius: 10px;
         }
 
+        /* Mobile drawer scroll */
+        .mobile-drawer-scroll {
+          -webkit-overflow-scrolling: touch;
+          scrollbar-width: thin;
+        }
+        .mobile-drawer-scroll::-webkit-scrollbar { width: 3px; }
+        .mobile-drawer-scroll::-webkit-scrollbar-thumb {
+          background: #e5e7eb;
+          border-radius: 10px;
+        }
+
+        /* Safe area support for iPhone notch */
+        .mobile-drawer-safe {
+          padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
         @media (prefers-reduced-motion: reduce) {
           .login-overlay, .login-modal, .smooth-dropdown,
-          .desktop-subnav {
+          .desktop-subnav, .cart-drawer-anim, .menu-slide {
             animation: none;
             transition: none;
           }
@@ -844,14 +742,14 @@ function Navbar({
       `}</style>
 
       {/* TOP BANNER */}
-      <div className="bg-black text-white text-[12px] md:text-[13px] py-2 flex justify-center items-center gap-2 px-3">
-        <span>💸</span>
-        <span className="text-center">{t("banner")}</span>
-        <span>💸</span>
+      <div className="bg-black text-white text-[11px] sm:text-[12px] md:text-[13px] py-1.5 sm:py-2 flex justify-center items-center gap-1.5 sm:gap-2 px-3">
+        <span className="text-[10px] sm:text-sm">💸</span>
+        <span className="text-center leading-snug">{t("banner")}</span>
+        <span className="text-[10px] sm:text-sm">💸</span>
       </div>
 
       {/* MAIN HEADER */}
-      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 px-4 md:px-8 py-3">
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-3 sm:px-4 md:px-8 py-2.5 sm:py-3">
         {/* LEFT */}
         <div className="flex items-center min-w-0">
           <button
@@ -859,7 +757,7 @@ function Navbar({
               setIsMenuOpen(!isMenuOpen);
               setActiveDropdown(null);
             }}
-            className="lg:hidden flex items-center justify-center"
+            className="lg:hidden flex items-center justify-center w-9 h-9 -ml-1 rounded-full hover:bg-gray-100 active:bg-gray-200 transition"
             aria-label={t("toggleMenu")}
           >
             <MenuIcon close={isMenuOpen} />
@@ -875,8 +773,8 @@ function Navbar({
                   item.key === "beauty"
                     ? "beauty-fixed"
                     : activeCategory === item.key
-                      ? "active"
-                      : ""
+                    ? "active"
+                    : ""
                 }`}
               >
                 {t(item.key)}
@@ -891,14 +789,14 @@ function Navbar({
             <img
               src="https://mail.zandokh.com/images/ZANDO-NEW-LOGO-2025.png"
               alt="ZANDO"
-              className="w-[105px] md:w-[130px] h-auto object-contain"
+              className="w-[90px] sm:w-[105px] md:w-[130px] h-auto object-contain"
             />
           </button>
         </div>
 
         {/* RIGHT ACTIONS */}
-        <div className="flex items-center justify-end gap-1 sm:gap-2 md:gap-3 min-w-0">
-          {/* LANGUAGE */}
+        <div className="flex items-center justify-end gap-0.5 sm:gap-1 md:gap-2 lg:gap-3 min-w-0">
+          {/* LANGUAGE — visible on ALL screen sizes */}
           <div className="relative flex items-center shrink-0">
             <button
               onClick={() => {
@@ -906,17 +804,16 @@ function Navbar({
                 setIsNotificationOpen(false);
                 setActiveDropdown(null);
               }}
-              className="flex items-center gap-1.5 h-9"
+              className="flex items-center gap-1 sm:gap-1.5 h-9 px-1 rounded hover:bg-gray-50 transition"
               aria-label={t("language")}
             >
               <img
                 src={currentLanguage.flag}
                 alt={currentLanguage.name}
-                className="w-7 h-5 object-cover rounded-[2px] border border-gray-200"
+                className="w-6 sm:w-7 h-4 sm:h-5 object-cover rounded-[2px] border border-gray-200"
               />
-
               <svg
-                className="w-3.5 h-3.5"
+                className="w-3 h-3 sm:w-3.5 sm:h-3.5"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -935,7 +832,6 @@ function Navbar({
                 <div className="px-3 py-2 border-b text-xs text-gray-400">
                   {t("language")}
                 </div>
-
                 {languages.map((item) => (
                   <button
                     key={item.code}
@@ -959,7 +855,7 @@ function Navbar({
             )}
           </div>
 
-          {/* SEARCH */}
+          {/* DESKTOP SEARCH — only on md+ */}
           <form
             onSubmit={handleSearch}
             className="hidden md:flex items-center border border-gray-300 rounded-md px-2 lg:px-3 h-9 w-36 lg:w-52 xl:w-64 bg-gray-50 focus-within:border-black transition-colors"
@@ -974,7 +870,7 @@ function Navbar({
             />
           </form>
 
-          {/* LOGIN */}
+          {/* LOGIN (hidden on very small, shown via drawer) */}
           <button
             onClick={() => {
               setIsLoginOpen(true);
@@ -982,21 +878,21 @@ function Navbar({
               setIsLangOpen(false);
               setActiveDropdown(null);
             }}
-            className="header-icon"
+            className="header-icon hidden sm:inline-flex rounded-full hover:bg-gray-100"
             aria-label="Login"
           >
             <UserIcon />
           </button>
 
-          {/* NOTIFICATIONS */}
-          <div className="relative flex items-center">
+          {/* NOTIFICATIONS (hidden on very small, shown via drawer) */}
+          <div className="relative hidden sm:flex items-center">
             <button
               onClick={() => {
                 setIsNotificationOpen(!isNotificationOpen);
                 setIsLangOpen(false);
                 setActiveDropdown(null);
               }}
-              className="header-icon relative"
+              className="header-icon relative rounded-full hover:bg-gray-100"
               aria-label={t("notifications")}
             >
               <BellIcon />
@@ -1008,7 +904,6 @@ function Navbar({
                 <div className="px-4 py-3 border-b border-gray-100 text-sm font-semibold">
                   {t("notifications")}
                 </div>
-
                 <div className="px-4 py-10 text-center text-sm text-gray-400">
                   <div className="flex justify-center">
                     <BellIcon />
@@ -1027,12 +922,11 @@ function Navbar({
               setIsNotificationOpen(false);
               setActiveDropdown(null);
             }}
-            className="header-icon relative"
+            className="header-icon relative rounded-full hover:bg-gray-100"
             aria-label={t("cartTitle")}
           >
             <BagIcon />
-
-            <span className="absolute top-[2px] right-[1px] bg-pink-500 text-white text-[10px] font-bold h-4 min-w-4 px-1 rounded-full flex items-center justify-center">
+            <span className="absolute top-[2px] right-[1px] bg-pink-500 text-white text-[9px] sm:text-[10px] font-bold h-4 min-w-4 px-1 rounded-full flex items-center justify-center">
               {cartCount > 99 ? "99+" : cartCount}
             </span>
           </button>
@@ -1054,12 +948,11 @@ function Navbar({
               key === "sale"
                 ? "text-red-500 font-medium"
                 : activeDropdown === key
-                  ? "text-pink-500"
-                  : "hover:text-pink-500"
+                ? "text-pink-500"
+                : "hover:text-pink-500"
             }`}
           >
             <span>{t(key)}</span>
-
             <svg
               className={`w-3.5 h-3.5 transition-transform ${
                 activeDropdown === key ? "rotate-180" : ""
@@ -1079,7 +972,7 @@ function Navbar({
         ))}
       </div>
 
-      {/* MEGA MENU */}
+      {/* MEGA MENU (desktop only) */}
       {activeDropdown && (
         <div className="hidden md:block absolute left-0 top-full w-full bg-white border-t border-gray-100 shadow-xl z-50 smooth-dropdown">
           <div className="max-w-[1400px] mx-auto px-8 lg:px-12 py-8">
@@ -1088,12 +981,10 @@ function Navbar({
                 <p className="text-[11px] text-gray-400 uppercase tracking-[.2em] mb-2">
                   {t("collectionLabel")}
                 </p>
-
                 <h2 className="text-xl font-bold text-gray-900">
                   {t(activeDropdown)}
                 </h2>
               </div>
-
               <button
                 onClick={() => setActiveDropdown(null)}
                 className="text-gray-400 hover:text-black transition"
@@ -1107,7 +998,6 @@ function Navbar({
               {dropdownContent[activeDropdown]?.map((column, index) => (
                 <div key={index}>
                   <h3 className="mega-menu-heading">{t(column.heading)}</h3>
-
                   {column.links.map((link) => (
                     <button
                       key={link}
@@ -1125,9 +1015,7 @@ function Navbar({
                 <p className="text-[10px] tracking-[.2em] text-gray-400 mb-3">
                   {t("discoverMore")}
                 </p>
-
                 <h3 className="text-2xl font-bold mb-4">{t("featured")}</h3>
-
                 <button
                   onClick={() => handleDropdownLink("viewAll")}
                   className="text-left text-xs font-bold underline underline-offset-4 hover:text-pink-500"
@@ -1140,151 +1028,221 @@ function Navbar({
         </div>
       )}
 
-      {/* MOBILE MENU */}
+      {/* ==========================================
+          MOBILE MENU DRAWER
+      ========================================== */}
       {isMenuOpen && (
-        <div className="lg:hidden absolute top-full left-0 w-full bg-white z-50 border-t border-gray-200 shadow-lg smooth-dropdown max-h-[85vh] overflow-y-auto">
-          <div className="p-4 border-b border-gray-100">
-            <form
-              onSubmit={handleSearch}
-              className="flex items-center border border-gray-300 rounded-md px-3 py-2 bg-gray-50"
-            >
-              <SearchIcon />
+        <>
+          {/* Overlay */}
+          <div
+            onClick={() => setIsMenuOpen(false)}
+            className="lg:hidden fixed inset-0 bg-black/40 z-[70]"
+            style={{ animation: "fadeIn .2s ease forwards" }}
+          />
 
-              <input
-                type="search"
-                placeholder={t("search")}
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="bg-transparent outline-none w-full text-sm ml-2"
-              />
-            </form>
-          </div>
-
-          <div className="px-5 py-3">
-            <p className="text-[11px] text-gray-400 tracking-widest mb-2">
-              {t("menu")}
-            </p>
-
-            {categories.map((item) => (
-              <button
-                key={item.key}
-                type="button"
-                onClick={() => handleCategoryClick(item)}
-                className={`w-full flex items-center justify-between py-3 border-b border-gray-100 text-sm font-semibold ${
-                  item.key === "beauty" || activeCategory === item.key
-                    ? "text-pink-500"
-                    : "text-gray-700"
-                }`}
-              >
-                {t(item.key)}
-
-                {activeCategory === item.key && (
-                  <span className="text-pink-500">✓</span>
-                )}
+          {/* Drawer */}
+          <div
+            className="lg:hidden fixed top-0 right-0 h-full w-[88%] max-w-[380px] bg-white z-[71] flex flex-col shadow-2xl"
+            style={{ animation: "cartSlideIn .3s ease forwards" }}
+          >
+            {/* Drawer header */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
+              <button type="button" onClick={goHome} aria-label="Go home">
+                <img
+                  src="https://mail.zandokh.com/images/ZANDO-NEW-LOGO-2025.png"
+                  alt="ZANDO"
+                  className="w-[95px] h-auto object-contain"
+                />
               </button>
-            ))}
-          </div>
+              <button
+                onClick={() => setIsMenuOpen(false)}
+                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 active:bg-gray-200 transition"
+                aria-label={t("close")}
+              >
+                <CloseIcon />
+              </button>
+            </div>
 
-          <div className="bg-gray-50 px-5 py-4">
-            <p className="text-[11px] text-gray-400 tracking-widest mb-3">
-              {t("shop")}
-            </p>
-
-            {subMenuKeys.map((key) => (
-              <div key={key} className="border-b border-gray-200">
-                <button
-                  onClick={() => handleDropdownClick(key)}
-                  className={`flex justify-between items-center w-full py-3 text-sm font-medium ${
-                    key === "sale"
-                      ? "text-red-500"
-                      : activeDropdown === key
-                        ? "text-pink-500"
-                        : "text-gray-700"
-                  }`}
+            {/* Scrollable content */}
+            <div className="flex-1 overflow-y-auto mobile-drawer-scroll">
+              {/* Search inside drawer */}
+              <div className="px-4 py-3 border-b border-gray-100">
+                <form
+                  onSubmit={handleSearch}
+                  className="flex items-center border border-gray-300 rounded-full px-3 py-2 bg-gray-50 focus-within:border-gray-500 transition-colors"
                 >
-                  {t(key)}
+                  <SearchIcon />
+                  <input
+                    type="search"
+                    placeholder={t("search")}
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="bg-transparent border-none outline-none w-full text-sm placeholder-gray-400 ml-2"
+                  />
+                </form>
+              </div>
 
-                  <svg
-                    className={`w-4 h-4 transition-transform ${
-                      activeDropdown === key ? "rotate-180" : ""
-                    }`}
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth="2"
-                      d="M19 9l-7 7-7-7"
-                    />
-                  </svg>
-                </button>
+              {/* Categories */}
+              <div className="px-4 py-3">
+                <p className="text-[11px] text-gray-400 tracking-widest uppercase font-semibold mb-2">
+                  {t("menu")}
+                </p>
+                {categories.map((item) => {
+                  const isActive =
+                    item.key === "beauty" || activeCategory === item.key;
+                  return (
+                    <button
+                      key={item.key}
+                      type="button"
+                      onClick={() => handleCategoryClick(item)}
+                      className={`w-full flex items-center justify-between py-3 border-b border-gray-100 text-[15px] font-semibold tracking-wide transition-colors ${
+                        isActive ? "text-pink-500" : "text-gray-700 hover:text-pink-500"
+                      }`}
+                    >
+                      <span>{t(item.key)}</span>
+                      {isActive && (
+                        <span className="text-pink-500 text-lg leading-none">•</span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
 
-                {activeDropdown === key && (
-                  <div className="pb-4 pl-3 smooth-dropdown">
-                    {dropdownContent[key]?.map((column, index) => (
-                      <div key={index} className="mb-4">
-                        <p className="text-[11px] uppercase tracking-wider font-bold text-gray-400 mb-2">
-                          {t(column.heading)}
-                        </p>
+              {/* Shop sub-menus */}
+              <div className="bg-gray-50 px-4 py-4">
+                <p className="text-[11px] text-gray-400 tracking-widest uppercase font-semibold mb-2">
+                  {t("shop")}
+                </p>
 
-                        {column.links.map((link) => (
-                          <button
-                            key={link}
-                            onClick={() => handleDropdownLink(link)}
-                            className="block w-full text-left py-2 text-sm text-gray-600 hover:text-pink-500"
-                          >
-                            {t(link)}
-                          </button>
+                {subMenuKeys.map((key) => (
+                  <div key={key} className="border-b border-gray-200 last:border-b-0">
+                    <button
+                      onClick={() => handleDropdownClick(key)}
+                      className={`flex justify-between items-center w-full py-3 text-[14px] font-medium transition-colors ${
+                        key === "sale"
+                          ? "text-red-500"
+                          : activeDropdown === key
+                          ? "text-pink-500"
+                          : "text-gray-700 hover:text-pink-500"
+                      }`}
+                    >
+                      <span>{t(key)}</span>
+                      <svg
+                        className={`w-4 h-4 transition-transform duration-200 ${
+                          activeDropdown === key ? "rotate-180" : ""
+                        }`}
+                        fill="none"
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M19 9l-7 7-7-7"
+                        />
+                      </svg>
+                    </button>
+
+                    {activeDropdown === key && (
+                      <div className="pb-3 pl-2 menu-slide">
+                        {dropdownContent[key]?.map((column, index) => (
+                          <div key={index} className="mb-3 last:mb-0">
+                            <p className="text-[10px] uppercase tracking-wider font-bold text-gray-400 mb-1.5">
+                              {t(column.heading)}
+                            </p>
+                            <div className="flex flex-col">
+                              {column.links.map((link) => (
+                                <button
+                                  key={link}
+                                  onClick={() => handleDropdownLink(link)}
+                                  className="text-left py-1.5 text-[13px] text-gray-600 hover:text-pink-500 transition-colors"
+                                >
+                                  {t(link)}
+                                </button>
+                              ))}
+                            </div>
+                          </div>
                         ))}
                       </div>
-                    ))}
+                    )}
                   </div>
-                )}
+                ))}
               </div>
-            ))}
-          </div>
 
-          <div className="px-5 py-4 flex gap-5 text-sm border-t border-gray-100">
-            <button onClick={goHome}>{t("home")}</button>
-
-            <button onClick={() => handleDropdownLink("about")}>
-              {t("about")}
-            </button>
-
-            <button onClick={() => handleDropdownLink("contact")}>
-              {t("contact")}
-            </button>
-          </div>
-
-          <div className="px-5 py-4 border-t border-gray-100">
-            <p className="text-[11px] text-gray-400 tracking-widest mb-3">
-              {t("language")}
-            </p>
-
-            <div className="flex flex-wrap gap-5">
-              {languages.map((item) => (
+              {/* Account actions (mobile only) */}
+              <div className="px-4 py-4 border-t border-gray-100">
                 <button
-                  key={item.code}
-                  onClick={() => changeLanguage(item.code)}
-                  className={`flex items-center gap-2 text-xs ${
-                    lang === item.code
-                      ? "text-pink-500 font-bold"
-                      : "text-gray-500"
-                  }`}
+                  onClick={() => {
+                    setIsLoginOpen(true);
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full flex items-center gap-3 py-3 text-[14px] text-gray-700 hover:text-pink-500 transition-colors border-b border-gray-100"
                 >
-                  <img
-                    src={item.flag}
-                    alt={item.name}
-                    className="w-6 h-4 object-cover"
-                  />
-                  {item.name}
+                  <UserIcon />
+                  <span>{t("loginTitle")}</span>
                 </button>
-              ))}
+                <button
+                  onClick={() => {
+                    setIsNotificationOpen(true);
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full flex items-center gap-3 py-3 text-[14px] text-gray-700 hover:text-pink-500 transition-colors border-b border-gray-100"
+                >
+                  <BellIcon />
+                  <span>{t("notifications")}</span>
+                  <span className="ml-auto bg-pink-500 w-2 h-2 rounded-full" />
+                </button>
+              </div>
+
+              {/* Quick links */}
+              <div className="px-4 py-4 flex gap-5 text-[13px] border-t border-gray-100">
+                <button onClick={goHome} className="hover:text-pink-500 transition-colors">
+                  {t("home")}
+                </button>
+                <button
+                  onClick={() => handleDropdownLink("about")}
+                  className="hover:text-pink-500 transition-colors"
+                >
+                  {t("about")}
+                </button>
+                <button
+                  onClick={() => handleDropdownLink("contact")}
+                  className="hover:text-pink-500 transition-colors"
+                >
+                  {t("contact")}
+                </button>
+              </div>
+
+              {/* Language pills */}
+              <div className="px-4 py-4 border-t border-gray-100 bg-gray-50 mobile-drawer-safe">
+                <p className="text-[11px] text-gray-400 tracking-widest uppercase font-semibold mb-2">
+                  {t("language")}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {languages.map((item) => (
+                    <button
+                      key={item.code}
+                      onClick={() => changeLanguage(item.code)}
+                      className={`flex items-center gap-2 text-xs px-2.5 py-1.5 rounded-full border transition-all ${
+                        lang === item.code
+                          ? "border-pink-500 bg-pink-50 text-pink-600 font-bold"
+                          : "border-gray-200 bg-white text-gray-600 hover:border-gray-300"
+                      }`}
+                    >
+                      <img
+                        src={item.flag}
+                        alt={item.name}
+                        className="w-5 h-3.5 object-cover rounded-sm border border-gray-200"
+                      />
+                      {item.name}
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* LOGIN MODAL */}
@@ -1299,22 +1257,20 @@ function Navbar({
           >
             <button
               onClick={() => setIsLoginOpen(false)}
-              className="absolute top-4 right-4 text-gray-500 hover:text-black transition"
+              className="absolute top-4 right-4 text-gray-500 hover:text-black transition z-10"
               aria-label={t("close")}
             >
               <CloseIcon />
             </button>
 
-            <div className="px-7 py-10 md:px-10">
-              <div className="text-center mb-8">
+            <div className="px-6 sm:px-7 py-8 sm:py-10 md:px-10">
+              <div className="text-center mb-7 sm:mb-8">
                 <div className="flex justify-center mb-4">
                   <UserIcon />
                 </div>
-
-                <h2 className="text-2xl font-bold tracking-wide">
+                <h2 className="text-xl sm:text-2xl font-bold tracking-wide">
                   {t("loginTitle")}
                 </h2>
-
                 <p className="text-sm text-gray-500 mt-2">{t("loginDesc")}</p>
               </div>
 
@@ -1324,16 +1280,15 @@ function Navbar({
                   setIsLoginOpen(false);
                 }}
               >
-                <div className="mb-5">
+                <div className="mb-4 sm:mb-5">
                   <label className="block text-sm font-medium mb-2">
                     {t("email")}
                   </label>
-
                   <input
                     type="email"
                     required
                     placeholder="example@email.com"
-                    className="w-full border border-gray-300 px-4 py-3 text-sm outline-none focus:border-black transition"
+                    className="w-full border border-gray-300 px-4 py-3 text-sm outline-none focus:border-black transition rounded-sm"
                   />
                 </div>
 
@@ -1341,40 +1296,34 @@ function Navbar({
                   <label className="block text-sm font-medium mb-2">
                     {t("password")}
                   </label>
-
                   <input
                     type="password"
                     required
                     placeholder="••••••••"
-                    className="w-full border border-gray-300 px-4 py-3 text-sm outline-none focus:border-black transition"
+                    className="w-full border border-gray-300 px-4 py-3 text-sm outline-none focus:border-black transition rounded-sm"
                   />
                 </div>
 
-                <div className="flex items-center justify-between gap-3 text-xs mb-7">
+                <div className="flex items-center justify-between gap-3 text-xs mb-6 sm:mb-7">
                   <label className="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" className="accent-black" />
                     <span>{t("remember")}</span>
                   </label>
-
-                  <button
-                    type="button"
-                    className="underline hover:text-gray-500"
-                  >
+                  <button type="button" className="underline hover:text-gray-500">
                     {t("forgot")}
                   </button>
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full bg-black text-white py-3 text-sm font-semibold tracking-widest hover:bg-gray-800 active:scale-[.99] transition-all duration-200"
+                  className="w-full bg-black text-white py-3 text-sm font-semibold tracking-widest hover:bg-gray-800 active:scale-[.99] transition-all duration-200 rounded-sm"
                 >
                   {t("loginBtn")}
                 </button>
               </form>
 
-              <div className="text-center mt-7 text-sm">
+              <div className="text-center mt-6 sm:mt-7 text-sm">
                 <span className="text-gray-500">{t("noAccount")}</span>
-
                 <button
                   onClick={() => setIsLoginOpen(false)}
                   className="ml-1 font-semibold underline hover:text-gray-500"
@@ -1387,45 +1336,30 @@ function Navbar({
         </div>
       )}
 
-      {/* =====================================
+      {/* ==========================================
           CART DRAWER
-      ===================================== */}
-
+      ========================================== */}
       {isCartOpen && (
         <>
-          {/* OVERLAY */}
           <div
             onClick={() => setIsCartOpen(false)}
             className="fixed inset-0 bg-black/50 z-[100] transition-opacity duration-300"
+            style={{ animation: "fadeIn .2s ease forwards" }}
           />
-
-          {/* DRAWER */}
-          <div
-            className="fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-[101] flex flex-col"
-            style={{ animation: "cartSlideIn .3s ease forwards" }}
-          >
-            <style>{`
-              @keyframes cartSlideIn {
-                from { transform: translateX(100%); }
-                to { transform: translateX(0); }
-              }
-            `}</style>
-
+          <div className="cart-drawer-anim fixed top-0 right-0 h-full w-full sm:w-[420px] bg-white shadow-2xl z-[101] flex flex-col">
             {/* HEADER */}
-            <div className="flex justify-between items-center px-6 py-5 border-b border-gray-200">
+            <div className="flex justify-between items-center px-5 sm:px-6 py-4 sm:py-5 border-b border-gray-200">
               <div>
-                <h2 className="text-xl font-bold tracking-wide">
+                <h2 className="text-lg sm:text-xl font-bold tracking-wide">
                   {t("cartTitle")}
                 </h2>
-
                 <p className="text-xs text-gray-500 mt-1">
                   {cartCount} {t("items")}
                 </p>
               </div>
-
               <button
                 onClick={() => setIsCartOpen(false)}
-                className="text-gray-500 hover:text-black transition"
+                className="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 active:bg-gray-200 transition text-gray-500 hover:text-black"
                 aria-label={t("close")}
               >
                 <CloseIcon />
@@ -1433,46 +1367,42 @@ function Navbar({
             </div>
 
             {/* PROMOTION */}
-            <div className="px-6 py-4 bg-gray-50 border-b border-gray-100">
-              <p className="text-xs text-gray-600 text-center">{t("banner")}</p>
+            <div className="px-5 sm:px-6 py-3 sm:py-4 bg-gray-50 border-b border-gray-100">
+              <p className="text-[11px] sm:text-xs text-gray-600 text-center">
+                {t("banner")}
+              </p>
             </div>
 
-            {/* EMPTY CART */}
+            {/* EMPTY / PRODUCTS */}
             {cartItems.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center px-8 text-center">
                 <div className="text-gray-300 mb-6">
                   <BagIcon />
                 </div>
-
                 <h3 className="text-lg font-semibold text-gray-800 mb-2">
                   {t("cartEmpty")}
                 </h3>
-
                 <p className="text-sm text-gray-500 leading-6 mb-7">
                   {t("cartDesc")}
                 </p>
-
                 <button
                   onClick={() => setIsCartOpen(false)}
-                  className="bg-black text-white px-8 py-3 text-xs font-semibold tracking-widest hover:bg-gray-800 transition"
+                  className="bg-black text-white px-8 py-3 text-xs font-semibold tracking-widest hover:bg-gray-800 transition rounded-sm"
                 >
                   {t("continueShopping")}
                 </button>
               </div>
             ) : (
-              /* CART PRODUCTS */
-              <div className="flex-1 overflow-y-auto cart-scrollbar px-5 py-5">
-                <div className="space-y-5">
+              <div className="flex-1 overflow-y-auto cart-scrollbar px-4 sm:px-5 py-4 sm:py-5">
+                <div className="space-y-4 sm:space-y-5">
                   {cartItems.map((item) => {
                     const productName =
                       getLocalizedValue(item.name) ||
                       getLocalizedValue(item.title) ||
                       "Product";
-
                     const productImage = getCartImage(item);
                     const itemPrice = getPrice(item.price);
                     const quantity = Number(item.quantity) || 1;
-
                     const colorName =
                       getLocalizedValue(item.selectedColor?.name) ||
                       getLocalizedValue(item.selectedColor?.color) ||
@@ -1481,10 +1411,9 @@ function Navbar({
                     return (
                       <div
                         key={item.cartKey}
-                        className="flex gap-4 pb-5 border-b border-gray-100"
+                        className="flex gap-3 sm:gap-4 pb-4 sm:pb-5 border-b border-gray-100 last:border-b-0"
                       >
-                        {/* IMAGE */}
-                        <div className="w-24 h-28 bg-gray-100 shrink-0 overflow-hidden">
+                        <div className="w-20 h-24 sm:w-24 sm:h-28 bg-gray-100 shrink-0 overflow-hidden rounded-sm">
                           {productImage ? (
                             <img
                               src={productImage}
@@ -1498,69 +1427,62 @@ function Navbar({
                           )}
                         </div>
 
-                        {/* DETAILS */}
                         <div className="flex-1 min-w-0">
                           <div className="flex justify-between gap-2">
                             <h3 className="text-sm font-semibold text-gray-900 line-clamp-2">
                               {productName}
                             </h3>
-
                             <button
                               type="button"
                               onClick={() => onRemoveItem?.(item.cartKey)}
-                              className="text-gray-400 hover:text-red-500 text-xs shrink-0"
+                              className="text-gray-400 hover:text-red-500 text-xs shrink-0 w-6 h-6 flex items-center justify-center rounded-full hover:bg-red-50 transition"
                               aria-label={t("remove")}
                             >
                               ✕
                             </button>
                           </div>
 
-                          <p className="text-sm font-semibold mt-2">
+                          <p className="text-sm font-semibold mt-1.5">
                             ${itemPrice.toFixed(2)}
                           </p>
 
                           {item.selectedSize && (
-                            <p className="text-xs text-gray-500 mt-2">
+                            <p className="text-[11px] sm:text-xs text-gray-500 mt-1.5">
                               {t("size")}: {item.selectedSize}
                             </p>
                           )}
-
                           {colorName && (
-                            <p className="text-xs text-gray-500 mt-1">
+                            <p className="text-[11px] sm:text-xs text-gray-500 mt-0.5">
                               {t("color")}: {colorName}
                             </p>
                           )}
 
-                          {/* QUANTITY */}
-                          <div className="flex items-center justify-between mt-4">
-                            <div className="flex items-center border border-gray-300">
+                          <div className="flex items-center justify-between mt-3 sm:mt-4">
+                            <div className="flex items-center border border-gray-300 rounded-sm">
                               <button
                                 type="button"
                                 onClick={() =>
                                   onUpdateQuantity?.(item.cartKey, quantity - 1)
                                 }
-                                className="w-8 h-8 flex items-center justify-center hover:bg-gray-100"
+                                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-gray-100 text-sm"
                                 aria-label="Decrease quantity"
                               >
                                 −
                               </button>
-
-                              <span className="w-8 text-center text-xs">
+                              <span className="w-7 sm:w-8 text-center text-xs">
                                 {quantity}
                               </span>
-
                               <button
                                 type="button"
                                 onClick={() =>
                                   onUpdateQuantity?.(item.cartKey, quantity + 1)
                                 }
-                                className="w-8 h-8 flex items-center justify-center hover:bg-gray-100"
+                                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center hover:bg-gray-100 text-sm"
                                 aria-label="Increase quantity"
                               >
                                 +
                               </button>
                             </div>
-
                             <span className="text-sm font-bold">
                               ${(itemPrice * quantity).toFixed(2)}
                             </span>
@@ -1574,21 +1496,20 @@ function Navbar({
             )}
 
             {/* FOOTER */}
-            <div className="border-t border-gray-200 px-6 py-5">
+            <div className="border-t border-gray-200 px-5 sm:px-6 py-4 sm:py-5 mobile-drawer-safe">
               <div className="flex justify-between items-center mb-2">
                 <span className="text-sm font-medium">{t("cartSubtotal")}</span>
-
                 <span className="text-base font-bold">
                   ${cartSubtotal.toFixed(2)}
                 </span>
               </div>
-
-              <p className="text-[11px] text-gray-400 mb-5">{t("shipping")}</p>
-
+              <p className="text-[10px] sm:text-[11px] text-gray-400 mb-4 sm:mb-5">
+                {t("shipping")}
+              </p>
               <button
                 type="button"
                 disabled={cartItems.length === 0}
-                className={`w-full py-3 text-xs font-semibold tracking-widest transition ${
+                className={`w-full py-3 text-xs font-semibold tracking-widest transition rounded-sm ${
                   cartItems.length > 0
                     ? "bg-black text-white hover:bg-gray-800"
                     : "bg-gray-300 text-gray-500 cursor-not-allowed"
@@ -1596,11 +1517,10 @@ function Navbar({
               >
                 {t("cartCheckout")}
               </button>
-
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="w-full mt-3 border border-gray-300 py-3 text-xs font-semibold tracking-widest hover:border-black transition"
+                className="w-full mt-2.5 sm:mt-3 border border-gray-300 py-3 text-xs font-semibold tracking-widest hover:border-black transition rounded-sm"
               >
                 {t("continueShopping")}
               </button>
