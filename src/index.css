@@ -1,0 +1,92 @@
+
+
+@import url('https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700;800&display=swap');
+
+.font-khmer {
+  font-family: 'Kantumruy Pro', sans-serif !important;
+}
+
+.font-default {
+  font-family: Arial, sans-serif;
+}
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  overflow-x: hidden;
+  height: 200vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+/* Khmer Font */
+.font-khmer {
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+
+/* Apply Khmer font to the whole website when KH is selected */
+html.font-khmer body {
+  font-family: 'Kantumruy Pro', sans-serif;
+}
+/* MOBILE CATEGORY NAVIGATION */
+.mobile-category-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 13px 18px 14px;
+  border-top: 1px solid #f3f3f3;
+  background: #fff;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.mobile-category-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-category-link {
+  position: relative;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .025em;
+  color: #222;
+  transition: color .2s ease;
+  padding-bottom: 5px;
+}
+
+.mobile-category-link.active,
+.mobile-category-link:hover,
+.mobile-category-link.beauty-fixed {
+  color: #ec4899;
+}
+
+.mobile-category-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background: #ec4899;
+}
+
+@media (min-width: 768px) {
+  .mobile-category-nav {
+    display: none;
+  }
+}
+.font-khmer {
+  font-family: "Kantumruy Pro", sans-serif;
+}

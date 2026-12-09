@@ -1,0 +1,198 @@
+
+[
+  {
+    "id": 1,
+    "brand": "Common Issue",
+    "name": {
+      "en": "UNISEX LEMON GRAPHIC TEE",
+      "kh": "អាវយឺត UNISEX LEMON GRAPHIC",
+      "zh": "中性柠檬印花T恤"
+    },
+    "price": 12.59,
+    "originalPrice": null,
+    "isNew": true,
+    "discount": null,
+    "images": [
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(1).png",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(2).png",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(5).png"
+    ],
+    "colors": [
+      {
+        "name": {
+          "en": "White",
+          "kh": "ស",
+          "zh": "白色"
+        },
+        "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/10112611032/CMI1160037%20(1).png"
+      }
+    ],
+    "sizes": [
+      "M",
+      "L"
+    ],
+    "category": {
+      "en": "T-Shirts",
+      "kh": "អាវយឺត",
+      "zh": "T恤"
+    }
+  },
+  {
+    "id": 2,
+    "brand": "TEN11",
+    "name": {
+      "en": "Applique Zip-Up Hooded Sweatshirt",
+      "kh": "អាវ Hoodie មានខ្សែរ៉ូត",
+      "zh": "贴布拉链连帽卫衣"
+    },
+    "price": 27.95,
+    "originalPrice": null,
+    "isNew": true,
+    "discount": null,
+    "images": [
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7201.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7210.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7198.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7195.jpg"
+    ],
+    "colors": [
+      {
+        "name": {
+          "en": "Black",
+          "kh": "ខ្មៅ",
+          "zh": "黑色"
+        },
+        "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/products/2026-11/21226072066/STU_7201.jpg"
+      }
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "category": {
+      "en": "Sweatshirts",
+      "kh": "អាវ Sweatshirt",
+      "zh": "卫衣"
+    }
+  },
+  {
+    "id": 3,
+    "brand": "ZANDO",
+    "name": {
+      "en": "Long-Sleeve Button-Up Shirt",
+      "kh": "អាវដៃវែងមានប៊ូតុង",
+      "zh": "长袖纽扣衬衫"
+    },
+    "price": 16.76,
+    "originalPrice": 20.95,
+    "isNew": false,
+    "discount": "-20%",
+    "images": [
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1273.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1292.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1271.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1279.jpg"
+    ],
+    "colors": [
+      {
+        "name": {
+          "en": "White",
+          "kh": "ស",
+          "zh": "白色"
+        },
+        "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/1112608017/STU_1273.jpg"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "category": {
+      "en": "Shirts",
+      "kh": "អាវ",
+      "zh": "衬衫"
+    }
+  },
+  {
+    "id": 4,
+    "brand": "TEN11",
+    "name": {
+      "en": "Graphic Crewneck Sweatshirt",
+      "kh": "អាវ Sweatshirt មានរូបភាព",
+      "zh": "印花圆领卫衣"
+    },
+    "price": 20.97,
+    "originalPrice": 29.95,
+    "isNew": false,
+    "discount": "-30%",
+    "images": [
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9848.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9860.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9847.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9846.jpg"
+    ],
+    "colors": [
+      {
+        "name": {
+          "en": "Black",
+          "kh": "ខ្មៅ",
+          "zh": "黑色"
+        },
+        "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/22226072609/STU_9848.jpg"
+      }
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "category": {
+      "en": "Sweatshirts",
+      "kh": "អាវ Sweatshirt",
+      "zh": "卫衣"
+    }
+  },
+  {
+    "id": 5,
+    "brand": "TEN11",
+    "name": {
+      "en": "Graphic Crewneck Sweatshirt",
+      "kh": "អាវ Sweatshirt មានរូបភាព",
+      "zh": "印花圆领卫衣"
+    },
+    "price": 20.97,
+    "originalPrice": 29.95,
+    "isNew": false,
+    "discount": "-30%",
+    "images": [
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9223.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9228.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9217.jpg",
+      "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9216.jpg"
+    ],
+    "colors": [
+      {
+        "name": {
+          "en": "Black",
+          "kh": "ខ្មៅ",
+          "zh": "黑色"
+        },
+        "image": "https://zand.sgp1.cdn.digitaloceanspaces.com/catalog/2026-10/21226041968/STU_9223.jpg"
+      }
+    ],
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "category": {
+      "en": "Sweatshirts",
+      "kh": "អាវ Sweatshirt",
+      "zh": "卫衣"
+    }
+  }
+  
+]
